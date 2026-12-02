@@ -1,7 +1,6 @@
 
 import React, { useEffect } from "react";
 import {
-  BrowserRouter,
   Routes,
   Route,
   Link,
@@ -32,7 +31,6 @@ function ScrollHandler() {
     if (location.hash) {
       const sectionId = location.hash.substring(1);
 
-      // Wait until the page section has rendered.
       requestAnimationFrame(() => {
         document.getElementById(sectionId)?.scrollIntoView({
           behavior: "smooth",
@@ -54,11 +52,7 @@ function NotFound() {
   return (
     <div className="not-found">
       <h1>404 - Page Not Found</h1>
-
-      <p>
-        Looks like this page wandered off into another universe.
-      </p>
-
+      <p>Looks like this page wandered off into another universe.</p>
       <Link to="/" className="back-home-btn">
         Back to Home
       </Link>
@@ -69,21 +63,19 @@ function NotFound() {
 function App() {
   return (
     <WatchlistProvider>
-      <BrowserRouter>
-        <ScrollHandler />
+      <ScrollHandler />
 
-        <div className="app">
-          <Navbar />
+      <div className="app">
+        <Navbar />
 
-          <main>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/watchlist" element={<Watchlist />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-        </div>
-      </BrowserRouter>
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/watchlist" element={<Watchlist />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      </div>
     </WatchlistProvider>
   );
 }
