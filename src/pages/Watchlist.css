@@ -1,0 +1,154 @@
+
+.watchlist-page {
+  min-height: 70vh;
+  padding: 45px 6%;
+  color: white;
+  background: #101010;
+  box-sizing: border-box;
+}
+
+.watchlist-heading {
+  margin-bottom: 32px;
+}
+
+.watchlist-heading h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.watchlist-heading p {
+  color: #aaa;
+  font-size: 15px;
+}
+
+.watchlist-empty {
+  text-align: center;
+  padding: 70px 20px;
+  background: #181818;
+  border: 1px solid #292929;
+  border-radius: 16px;
+}
+
+.watchlist-empty h2 {
+  margin: 18px 0 12px;
+  font-size: 24px;
+}
+
+.watchlist-empty p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.browse-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #e50914;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.browse-btn:hover {
+  background: #b80710;
+  transform: translateY(-2px);
+}
+
+.watchlist-page .movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 24px;
+}
+
+.watchlist-page .movie-card {
+  background: #181818;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.watchlist-page .movie-card:hover {
+  transform: translateY(-5px);
+  border-color: #e50914;
+}
+
+.watchlist-page .movie-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.watchlist-page .movie-info {
+  padding: 14px;
+}
+
+.watchlist-page .movie-info h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.watchlist-page .movie-info p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.watchlist-page .movie-rating {
+  color: #f5c518 !important;
+}
+
+.watchlist-page .watchlist-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  margin-top: 12px;
+  background: #252525;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.watchlist-page .watchlist-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+.watchlist-page .poster-placeholder {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222;
+  color: #aaa;
+  text-align: center;
+  padding: 15px;
+}
+
+@media (max-width: 600px) {
+  .watchlist-page {
+    padding: 30px 4%;
+  }
+
+  .watchlist-page .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .watchlist-page .movie-info {
+    padding: 10px;
+  }
+
+  .watchlist-page .movie-info h3 {
+    font-size: 14px;
+  }
+}
